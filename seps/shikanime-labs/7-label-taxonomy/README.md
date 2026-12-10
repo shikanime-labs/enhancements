@@ -68,12 +68,16 @@ form, lowercase values:
 - `area:` — product/strategy area served (hakurei): `core`,
   `combat`, `content`, `retention`, `security`, `release`. Multi
   value: an item may serve several areas.
-- `reproduce:` — defect reproduction frequency, ordered buckets,
-  one value per defect: `always` (100% reproducible), `often`
-  (50–80%), `rare` (<50%), `none` (unable to reproduce by QA/Eng).
-  Applied by triage to `bug`-typed issues; drives prioritization
-  alongside `Priority` (an `always` P2 outranks a `none` P1 in
-  practice).
+- `risk:` — blast radius of getting an item wrong, ordered buckets,
+  one value per item: `low` (contained; fastlane eligible), `medium`
+  (needs human review before landing), `high` (review mandatory,
+  never self-merged). Stays a label family because neither org has a
+  `Risk` issue field.
+- `reproduce:` — defect reproduction frequency. Superseded by the
+  org-level `Reproduce` issue field (`Always`, `Often`, `Rare`,
+  `None`) in the 2026-11 issue-field migration; no active repository
+  carries the label family, so the reset treats it as absent by
+  design.
 - `backport:` — the release needing an already-landed change ported
   back; the value is the target version tag (`backport:1.2`). Multi
   value: a fix may need two branches; one label per target.
@@ -180,3 +184,6 @@ None beyond GitHub Actions minutes in the two org `.github` repos.
 - 2026-10-27: SEP drafted and filed with tracking issue #7. The audited
   state it codifies was reached by the 2026-10 audit passes (quartet
   rollout, legacy label removal, colon-prefix restore).
+- 2026-12-08: `risk:` recorded as a scoped family and `reproduce:`
+  marked superseded by the `Reproduce` issue field, so the canonical
+  table matches the audited state.
