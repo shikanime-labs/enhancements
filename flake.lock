@@ -100,13 +100,13 @@
       "locked": {
         "lastModified": 1794504208,
         "narHash": "sha256-+GjGDmgAXK8Kb9bOrJ7Kbfi4w/6AuyM4ggtoNrp5rRU=",
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "devlib",
         "rev": "c3a3bacfbec5b85b2ba642ae9bbd888aa4f9413b",
         "type": "github"
       },
       "original": {
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "devlib",
         "type": "github"
       }
