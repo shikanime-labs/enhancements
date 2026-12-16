@@ -47,8 +47,7 @@ jobs:
         with:
           extra_nix_config: |
             extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
       - name: Push to Cachix
         if: ${{ env.HAS_CACHIX != '' }}
@@ -57,17 +56,12 @@ jobs:
           name: ${{ inputs['cachix-name'] }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         env:
-          HAS_CACHIX: ${{ inputs['cachix-name'] != '' && secrets.CACHIX_AUTH_TOKEN != ''
-            }}
+          HAS_CACHIX: ${{ inputs['cachix-name'] != '' && secrets.CACHIX_AUTH_TOKEN != '' }}
       - uses: shikanime-labs/actions/checkout@v9
         with:
-          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
-      - id: direnv
-        uses: shikanime-labs/actions/direnv@v9
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - name: Run flake check
-        run: nix flake check --accept-flake-config --no-pure-eval --system "${{
-          matrix.system }}"
+        run: nix flake check --accept-flake-config --no-pure-eval --system "${{ matrix.system }}"
         shell: bash
   packages:
     name: Packages
@@ -96,8 +90,7 @@ jobs:
         with:
           extra_nix_config: |
             extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
       - name: Push to Cachix
         if: ${{ env.HAS_CACHIX != '' }}
@@ -106,12 +99,10 @@ jobs:
           name: ${{ inputs['cachix-name'] }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
         env:
-          HAS_CACHIX: ${{ inputs['cachix-name'] != '' && secrets.CACHIX_AUTH_TOKEN != ''
-            }}
+          HAS_CACHIX: ${{ inputs['cachix-name'] != '' && secrets.CACHIX_AUTH_TOKEN != '' }}
       - uses: shikanime-labs/actions/checkout@v9
         with:
-          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
         uses: shikanime-labs/actions/direnv@v9
       - uses: shikanime-labs/actions/nix/integration@v9
@@ -138,13 +129,11 @@ jobs:
         with:
           extra_nix_config: |
             extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
       - uses: shikanime-labs/actions/checkout@v9
         with:
-          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-checks-jobs
         uses: shikanime-labs/actions/nix/setup-checks-jobs@v9
   setup-packages-jobs:
@@ -169,12 +158,10 @@ jobs:
         with:
           extra_nix_config: |
             extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
           install_url: https://releases.nixos.org/nix/nix-2.34.8/install
       - uses: shikanime-labs/actions/checkout@v9
         with:
-          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-packages-jobs
         uses: shikanime-labs/actions/nix/setup-packages-jobs@v9

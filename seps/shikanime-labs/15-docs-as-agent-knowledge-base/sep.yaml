@@ -1,26 +1,22 @@
-title: In-repo docs as the agent workflow knowledge base
+status: implemented
+replaces: []
 sep-number: 15
+owning-org: shikanime-labs
+creation-date: 2026-11-18
+title: In-repo docs as the agent workflow knowledge base
+stage: alpha
+disable-supported: true
 authors:
   - "@shikanimedeva"
-owning-org: shikanime-labs
 participating-orgs:
   - shikanime-studio
-status: implemented
-creation-date: 2026-11-18
 reviewers:
   - TBD
 approvers:
   - TBD
-
 see-also:
   - "https://github.com/shikanime-labs/skills/issues/636"
-replaces: []
-
-stage: alpha
-
 milestone:
   alpha: null
   beta: null
   stable: null
-
-disable-supported: true
