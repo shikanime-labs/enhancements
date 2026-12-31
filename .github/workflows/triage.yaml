@@ -9,8 +9,12 @@ permissions:
 jobs:
   triage:
     runs-on: ubuntu-slim
+    environment:
+      name: ${{ (github.event_name == 'merge_group' || github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     steps:
       - id: createGithubAppToken
+        if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
         uses: actions/create-github-app-token@v3
         with:
