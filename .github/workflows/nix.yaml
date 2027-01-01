@@ -36,30 +36,19 @@ jobs:
       - id: createGithubAppToken
         if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
-          app-id: ${{ vars.OPERATOR_APP_ID }}
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
-          extra_nix_config: |
-            extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-          install_url: https://releases.nixos.org/nix/nix-2.34.8/install
-      - name: Push to Cachix
-        if: ${{ env.HAS_CACHIX != '' }}
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        with:
-          name: ${{ inputs['cachix-name'] }}
-          authToken: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
-        env:
-          HAS_CACHIX: ${{ inputs['cachix-name'] != '' && secrets.CACHIX_AUTH_TOKEN != '' }}
-      - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+          cachix-auth-token: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
+          cachix-name: ${{ inputs['cachix-name'] }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - id: direnv
-        uses: shikanime-labs/actions/direnv@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
       - name: Run flake check
         run: nix flake check --accept-flake-config --no-pure-eval --system "${{ matrix.system }}"
         shell: bash
@@ -83,31 +72,22 @@ jobs:
       - id: createGithubAppToken
         if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
-          app-id: ${{ vars.OPERATOR_APP_ID }}
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
-          extra_nix_config: |
-            extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-          install_url: https://releases.nixos.org/nix/nix-2.34.8/install
-      - name: Push to Cachix
-        if: ${{ env.HAS_CACHIX != '' }}
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
-        with:
-          name: ${{ inputs['cachix-name'] }}
-          authToken: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
-        env:
-          HAS_CACHIX: ${{ inputs['cachix-name'] != '' && secrets.CACHIX_AUTH_TOKEN != '' }}
-      - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+          cachix-auth-token: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
+          cachix-name: ${{ inputs['cachix-name'] }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
-      - uses: shikanime-labs/actions/nix/integration@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+        uses: shikanime-labs/actions/direnv@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/integration@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           name: ${{ matrix.name }}
           system: ${{ matrix.system }}
@@ -124,22 +104,19 @@ jobs:
       - id: createGithubAppToken
         if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
-          app-id: ${{ vars.OPERATOR_APP_ID }}
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
-          extra_nix_config: |
-            extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-          install_url: https://releases.nixos.org/nix/nix-2.34.8/install
-      - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-checks-jobs
-        uses: shikanime-labs/actions/nix/setup-checks-jobs@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+        uses: shikanime-labs/actions/nix/setup-checks-jobs@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
   setup-packages-jobs:
     name: Setup Packages Jobs
     runs-on: ubuntu-slim
@@ -155,19 +132,16 @@ jobs:
       - id: createGithubAppToken
         if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
-          app-id: ${{ vars.OPERATOR_APP_ID }}
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
-          extra_nix_config: |
-            extra-system-features = kvm
-          github_access_token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-          install_url: https://releases.nixos.org/nix/nix-2.34.8/install
-      - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-packages-jobs
-        uses: shikanime-labs/actions/nix/setup-packages-jobs@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+        uses: shikanime-labs/actions/nix/setup-packages-jobs@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
