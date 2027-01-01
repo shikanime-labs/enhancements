@@ -18,7 +18,23 @@ permissions:
         description: Tag or branch to release
         required: true
 jobs:
+  merge-queue:
+    name: Merge Queue
+    runs-on: ubuntu-slim
+    permissions:
+      checks: read
+    outputs:
+      built: ${{ steps.status.outputs.passed }}
+    steps:
+      - id: status
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: shikanime-labs/actions/status@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        with:
+          names: Integration
   nix:
+    if: ${{ needs['merge-queue'].outputs.built != 'true' }}
+    needs:
+      - merge-queue
     permissions:
       contents: read
       packages: write
@@ -41,20 +57,20 @@ jobs:
     steps:
       - id: createGithubAppToken
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
-          app-id: ${{ vars.OPERATOR_APP_ID }}
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/release@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+      - uses: shikanime-labs/actions/release@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-          ref: ${{ github.ref_name || github.event.inputs.ref_name }}
+          ref: ${{ github.event.inputs.ref_name || github.ref_name }}
           repo: ${{ github.repository }}
